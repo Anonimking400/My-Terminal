@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="ubuntu"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ubuntu"
+        android:shortcutLongLabel="@string/shortcut_ubuntu_long">
+        <intent
+            android:action="com.termux.OPEN_UBUNTU"
+            android:targetPackage="com.termux"
+            android:targetClass="com.termux.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new_session"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_new"
+        android:shortcutLongLabel="@string/shortcut_new_long">
+        <intent
+            android:action="com.termux.NEW_SESSION"
+            android:targetPackage="com.termux"
+            android:targetClass="com.termux.MainActivity" />
+    </shortcut>
+</shortcuts>

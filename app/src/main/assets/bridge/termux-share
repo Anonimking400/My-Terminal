@@ -1,0 +1,4 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Membagikan teks (dari argumen atau stdin) lewat menu Bagikan Android.
+if [ $# -gt 0 ]; then text="$*"; else text="$(cat)"; fi
+exec termux-bridge SHARE "$(printf %s "$text" | base64 -w0)"

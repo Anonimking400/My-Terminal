@@ -1,0 +1,12 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Penghubung terminal -> aplikasi (dipakai termux-open, termux-clipboard-*, dll).
+D="$HOME/.termux-bridge"
+PORT="$(cat "$D/port" 2>/dev/null)"
+TOKEN="$(cat "$D/token" 2>/dev/null)"
+if [ -z "$PORT" ] || [ -z "$TOKEN" ]; then
+  echo "termux-bridge: layanan aplikasi belum berjalan" >&2
+  exit 1
+fi
+exec 3<>"/dev/tcp/127.0.0.1/$PORT" || { echo "termux-bridge: tidak bisa terhubung ke aplikasi" >&2; exit 1; }
+printf '%s\n%s\n' "$TOKEN" "$*" >&3
+cat <&3

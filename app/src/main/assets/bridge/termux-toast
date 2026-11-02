@@ -1,0 +1,6 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Opsi (-s, -c, dll) diabaikan; seluruh argumen dianggap teks.
+args=()
+for a in "$@"; do case "$a" in -*) ;; *) args+=("$a") ;; esac; done
+if [ ${#args[@]} -gt 0 ]; then text="${args[*]}"; else text="$(cat)"; fi
+exec termux-bridge TOAST "$(printf %s "$text" | base64 -w0)"

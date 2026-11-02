@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/bash
+[ $# -ge 1 ] || { echo "Pemakaian: termux-open-url URL" >&2; exit 1; }
+exec termux-bridge OPEN_URL "$(printf %s "$1" | base64 -w0)"

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_new">Terminal baru</string>
+    <string name="shortcut_new_long">Buka sesi terminal baru</string>
+    <string name="shortcut_ubuntu">Ubuntu</string>
+    <string name="shortcut_ubuntu_long">Buka Ubuntu</string>
+</resources>

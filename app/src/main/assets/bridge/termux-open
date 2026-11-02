@@ -1,0 +1,17 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Pemakaian: termux-open FILE_ATAU_URL
+target=""
+for a in "$@"; do
+  case "$a" in
+    --*) ;;
+    *) target="$a" ;;
+  esac
+done
+[ -n "$target" ] || { echo "Pemakaian: termux-open FILE_ATAU_URL" >&2; exit 1; }
+case "$target" in
+  *://*|mailto:*|tel:*|geo:*)
+    exec termux-bridge OPEN_URL "$(printf %s "$target" | base64 -w0)" ;;
+esac
+path="$(realpath "$target" 2>/dev/null)" || path="$target"
+[ -e "$path" ] || { echo "termux-open: berkas tidak ditemukan: $target" >&2; exit 1; }
+exec termux-bridge OPEN_FILE "$(printf %s "$path" | base64 -w0)"

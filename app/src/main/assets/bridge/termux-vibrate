@@ -1,0 +1,9 @@
+#!/data/data/com.termux/files/usr/bin/bash
+ms=300
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -d) ms="$2"; shift 2 ;;
+    *) shift ;;
+  esac
+done
+exec termux-bridge VIBRATE "$ms"
