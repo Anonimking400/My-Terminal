@@ -1920,6 +1920,10 @@ public class MainActivity extends Activity {
             w.putExtra("port", port);
             w.putExtra("title", "llama.cpp");
             w.putExtra("login", false);
+<<<<<<< HEAD
+            w.putExtra("info", it.getStringExtra("web_info"));
+=======
+>>>>>>> branch 'main' of https://github.com/Anonimking400/My-Terminal.git
             startActivity(w);
         } else {
             addSession(new String[]{"-c", cmd}, name == null ? "Termux" : name);
