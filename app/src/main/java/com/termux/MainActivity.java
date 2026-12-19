@@ -151,7 +151,7 @@ public class MainActivity extends Activity {
     String pendingAction;
     Intent pendingRun;
 
-    // ============ Lifecycle ============
+    
 
     @Override
     protected void onCreate(Bundle b) {
